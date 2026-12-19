@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>А что, если? — предложи идею для моего ролика в TikTok</title>
+<meta name="description" content="Предложи идею для нового ролика в TikTok «А что, если…». Без регистрации. Авторов хороших идей я отмечаю под своими роликами.">
+<meta name="theme-color" content="#0d0a2b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand"><span class="sun" aria-hidden="true"></span><span id="brand-name">А ЧТО, ЕСЛИ?</span></div>
+  <a id="tt-link" class="pill-link" href="#" target="_blank" rel="noopener" hidden>Мой TikTok</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Придумай, <em>что будет, если…</em></h1>
+    <p class="lead">Предложи идею для моего нового ролика в TikTok. Без регистрации — это займёт 20 секунд.</p>
+  </section>
+
+  <div id="setup-banner" class="banner" hidden>Сайт ещё не подключён к базе. Откройте файл config.js и вставьте данные Supabase (см. README).</div>
+
+  <section class="card" id="form-card" aria-labelledby="form-title">
+    <form id="idea-form" novalidate autocomplete="off">
+      <label id="form-title" for="idea">Твоя идея <span class="hint">— продолжи фразу</span></label>
+      <div class="idea-box">
+        <span class="idea-prefix" aria-hidden="true">А что, если</span>
+        <textarea id="idea" name="idea" maxlength="500" rows="4" placeholder="…Солнце погаснет на один день?" aria-describedby="count"></textarea>
+      </div>
+      <div class="row"><span>Можно коротко, главное — интересно</span><span id="count">0 / 500</span></div>
+
+      <div class="chips" aria-label="Примеры идей">
+        <button type="button" class="chip" data-s="Луна исчезнет на неделю?">🌙 Луна исчезнет</button>
+        <button type="button" class="chip" data-s="все люди одновременно подпрыгнут?">🦘 Все подпрыгнут</button>
+        <button type="button" class="chip" data-s="интернет пропадёт на сутки?">📶 Пропадёт интернет</button>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="tiktok">Твой TikTok <span class="hint">— чтобы я тебя отметил</span></label>
+          <input id="tiktok" name="tiktok" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="@твой_ник">
+        </div>
+        <div>
+          <label for="nickname">Имя <span class="hint">— необязательно</span></label>
+          <input id="nickname" name="nickname" type="text" maxlength="40" placeholder="Как к тебе обращаться">
+        </div>
+      </div>
+
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="btn big" id="send" type="submit">Отправить идею</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <div id="done" class="done" hidden>
+      <div class="big-emoji" aria-hidden="true">🚀</div>
+      <h2 id="done-title">Идея улетела!</h2>
+      <p class="lead" id="done-text">Спасибо! Я обязательно её прочитаю. Если она станет роликом — отмечу тебя.</p>
+      <button class="btn" id="again" type="button" style="margin-top:14px">Предложить ещё одну</button>
+    </div>
+  </section>
+
+  <section class="credit" aria-label="Про отметки">
+    <div class="tag" aria-hidden="true">🏷️</div>
+    <p><b>Я отмечаю всех, кто дал хорошую идею, под своими роликами.</b> Укажи свой TikTok — и если твою идею выберу, ты окажешься в описании ролика. Ник попадёт и в список ниже.</p>
+  </section>
+
+  <section class="steps" aria-label="Как это работает">
+    <div class="step"><b>1</b><p>Напиши, что бы произошло, если…</p></div>
+    <div class="step"><b>2</b><p>Я читаю все идеи и выбираю самые интересные.</p></div>
+    <div class="step"><b>3</b><p>Снимаю ролик и отмечаю автора под видео.</p></div>
+  </section>
+
+  <section id="hall-sec" hidden>
+    <h2 class="sec">⭐ Идеи, которые я отметил</h2>
+    <div class="hall" id="hall"></div>
+  </section>
+</main>
+
+<footer class="wrap">Отправляя идею, ты соглашаешься, что я могу её использовать в роликах и показать твой ник, если ты его указал.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app-public.js"></script>
+</body>
+</html>
